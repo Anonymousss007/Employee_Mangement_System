@@ -1,0 +1,93 @@
+{
+  "employees": [
+    {
+      "id": "2",
+      "name": "Stefan Salvatore",
+      "email": "stefan.salvatore@mysticfalls.com",
+      "department": "Engineering",
+      "designation": "Senior Development Engineer",
+      "status": "Active"
+    },
+    {
+      "id": "3",
+      "name": "Damon Salvatore",
+      "email": "damon.salvatore@mysticfalls.com",
+      "department": "Sales",
+      "designation": "Sales Director",
+      "status": "Active"
+    },
+    {
+      "id": "4",
+      "name": "Nikalus Mikaelson",
+      "email": "nikalus.mikaelson@mysticfalls.com",
+      "department": "Engineering",
+      "designation": "Solutions Architect",
+      "status": "Active"
+    },
+    {
+      "id": "5",
+      "name": "Elijah Mikaelson",
+      "email": "elijah.mikaelson@mysticfalls.com",
+      "department": "Marketing",
+      "designation": "Events & Brand Lead",
+      "status": "Active"
+    },
+    {
+      "id": "6",
+      "name": "Matt Donovan",
+      "email": "matt.donovan@mysticfalls.com",
+      "department": "Operations",
+      "designation": "Operations Coordinator",
+      "status": "On Leave"
+    },
+    {
+      "id": "8",
+      "name": "Alaric Saltzman",
+      "email": "alaric.saltzman@mysticfalls.com",
+      "department": "HR",
+      "designation": "Learning & Development Lead",
+      "status": "Active"
+    },
+    {
+      "id": "9",
+      "name": "Jeremy Gilbert",
+      "email": "jeremy.gilbert@mysticfalls.com",
+      "department": "Engineering",
+      "designation": "Junior Developer",
+      "status": "On Leave"
+    },
+    {
+      "id": "10",
+      "name": "Katherine Pierce",
+      "email": "katherine.pierce@mysticfalls.com",
+      "department": "Sales",
+      "designation": "Account Executive",
+      "status": "Inactive"
+    },
+    {
+      "name": "Finn Mikaelson",
+      "email": "finn.mikaelson@gmail.com",
+      "department": "Finance",
+      "designation": "Equity Research Analyst",
+      "status": "Active",
+      "id": "11"
+    },
+    {
+      "name": "Bonnie Bennett",
+      "email": "bonnie.bennett@gmail.com",
+      "department": "Sales",
+      "designation": "Territory Sales Manager",
+      "status": "Active",
+      "id": "13"
+    },
+    {
+      "name": "Elena Gilbert",
+      "email": "elena.gilbert@gmail.com",
+      "department": "HR",
+      "designation": "HR Manager",
+      "status": "Active",
+      "id": "uSKUODMrkGw"
+    }
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
+}

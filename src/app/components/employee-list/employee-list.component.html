@@ -1,0 +1,58 @@
+<section class="list-header">
+    <h2>Employees ({{ filteredEmployees().length }})</h2>
+    <a routerLink="/employees/add" class="btn-primary">+ Add Employee</a>
+</section>
+
+<app-search-filter (filterChange)="onFilterChange($event)" />
+
+@if (errorMessage()) {
+    <div class="error-banner">
+        <span>{{ errorMessage() }}</span>
+        <button type="button" (click)="loadEmployees()">Retry</button>
+    </div>
+}
+
+@if (isLoading()) {
+    <p class="status-text">Loading employees...</p>
+} @else if (filteredEmployees().length === 0) {
+    <p class="status-text">No employees found matching your criteria.</p>
+} @else {
+    <div class="table-wrapper">
+        <table>
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Department</th>
+                    <th>Designation</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                @for (emp of filteredEmployees(); track emp.id) {
+                    <tr appHighlightRow>
+                        <td>{{ emp.name | titlecase }}</td>
+                        <td>{{ emp.email }}</td>
+                        <td>{{ emp.department }}</td>
+                        <td>{{ emp.designation }}</td>
+                        <td>
+                            <span
+                                class="badge"
+                                [ngClass]="emp.status === 'Active' ? 'badge-active' : 'badge-inactive'"
+                            >
+                                {{ emp.status }}
+                            </span>
+                        </td>
+                        <td class="actions">
+                            <a [routerLink]="['/employees/edit', emp.id]" class="btn-edit">Edit</a>
+                            <button type="button" (click)="deleteEmployee(emp)" class="btn-delete">
+                                Delete
+                            </button>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}

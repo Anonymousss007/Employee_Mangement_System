@@ -1,0 +1,89 @@
+<section class="form-card">
+    <h2>{{ isEditMode() ? 'Edit Employee' : 'Add Employee' }}</h2>
+
+    @if (errorMessage()) {
+        <div class="error-banner">{{ errorMessage() }}</div>
+    }
+
+    <form #empForm="ngForm" (ngSubmit)="onSubmit(empForm)" novalidate>
+        <div class="form-group">
+            <label for="name">Full Name *</label>
+            <input
+                id="name"
+                name="name"
+                type="text"
+                [(ngModel)]="employee.name"
+                required
+                minlength="2"
+                #nameInput="ngModel"
+            />
+            @if (nameInput.invalid && nameInput.touched) {
+                <small class="error-text">Name is required (minimum 2 characters).</small>
+            }
+        </div>
+
+        <div class="form-group">
+            <label for="email">Email *</label>
+            <input
+                id="email"
+                name="email"
+                type="email"
+                [(ngModel)]="employee.email"
+                required
+                email
+                #emailInput="ngModel"
+            />
+            @if (emailInput.invalid && emailInput.touched) {
+                <small class="error-text">Please enter a valid email address.</small>
+            }
+        </div>
+
+        <div class="form-group">
+            <label for="department">Department *</label>
+            <select
+                id="department"
+                name="department"
+                [(ngModel)]="employee.department"
+                required
+            >
+                @for (dept of departments; track dept) {
+                    <option [value]="dept">{{ dept }}</option>
+                }
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label for="designation">Designation *</label>
+            <input
+                id="designation"
+                name="designation"
+                type="text"
+                [(ngModel)]="employee.designation"
+                required
+                #designationInput="ngModel"
+            />
+            @if (designationInput.invalid && designationInput.touched) {
+                <small class="error-text">Designation is required.</small>
+            }
+        </div>
+
+        <div class="form-group">
+            <label for="status">Status *</label>
+            <select id="status" name="status" [(ngModel)]="employee.status" required>
+                <option value="Active">Active</option>
+                <option value="Inactive">Inactive</option>
+            </select>
+        </div>
+
+        <div class="form-actions">
+            <a routerLink="/employees" class="btn-cancel">Cancel</a>
+            <button
+                type="submit"
+                class="btn-submit"
+                [disabled]="empForm.invalid || isSubmitting()"
+            >
+                {{ isEditMode() ? 'Update Employee' : 'Save Employee' }}
+            </button>
+        </div>
+    </form>
+</section>
