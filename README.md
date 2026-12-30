@@ -22,24 +22,40 @@ A frontend Employee Management Dashboard built with **Angular** (standalone comp
 
 ```text
 employee-dashboard/
+├── angular.json                                    # Angular CLI workspace configuration
 ├── db.json                                         # Mock database for JSON Server
-├── src/
-│   ├── main.ts                                     # Application bootstrap
-│   ├── styles.css                                  # Global styles
-│   └── app/
-│       ├── app.config.ts                           # Router & HttpClient providers
-│       ├── app.routes.ts                           # Application route definitions
-│       ├── app.ts / app.html / app.css             # Root shell & navigation bar
-│       ├── models/
-│       │   └── employee.model.ts                   # Employee TypeScript interface
-│       ├── services/
-│       │   └── employee.service.ts                 # HttpClient CRUD & RxJS service
-│       ├── directives/
-│       │   └── highlight-row.directive.ts          # Custom row-hover directive
-│       └── components/
-│           ├── employee-list/                      # Smart container (list, delete, filter)
-│           ├── search-filter/                      # Presentational search/filter bar
-│           └── employee-form/                      # Reusable Add/Edit form
+├── package.json                                    # Project dependencies and scripts
+├── README.md                                       # Project documentation and setup guide
+├── tsconfig.json                                   # TypeScript compiler configuration
+└── src/
+    ├── index.html                                  # Root HTML document
+    ├── main.ts                                     # Application bootstrap entry point
+    ├── styles.css                                  # Global styles
+    └── app/
+        ├── app.config.ts                           # Router & HttpClient providers
+        ├── app.routes.ts                           # Application route definitions
+        ├── app.ts                                  # Root shell component logic
+        ├── app.html                                # Navigation bar & router outlet
+        ├── app.css                                 # Root shell styles
+        ├── models/
+        │   └── employee.model.ts                   # Employee TypeScript interface
+        ├── services/
+        │   └── employee.service.ts                 # HttpClient CRUD & RxJS service
+        ├── directives/
+        │   └── highlight-row.directive.ts          # Custom row-hover attribute directive
+        └── components/
+            ├── employee-list/
+            │   ├── employee-list.component.ts      # List, delete, and signal-based filtering
+            │   ├── employee-list.component.html    # Employee table, badges, and actions
+            │   └── employee-list.component.css     # Table and banner styles
+            ├── search-filter/
+            │   ├── search-filter.component.ts      # Filter criteria state & emitter
+            │   ├── search-filter.component.html    # Search input, dropdowns, reset button
+            │   └── search-filter.component.css     # Filter bar styles
+            └── employee-form/
+                ├── employee-form.component.ts      # Reusable Add/Edit form logic
+                ├── employee-form.component.html    # Template-driven form & validation
+                └── employee-form.component.css     # Form card styles
 ```
 
 ---
