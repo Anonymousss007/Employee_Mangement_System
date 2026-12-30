@@ -1,59 +1,106 @@
-# EmployeeDashboard
+# Employee Management Dashboard
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 22.3.2.
+A frontend Employee Management Dashboard built with **Angular** (standalone components, zoneless mode) and backed by a local **JSON Server** mock REST API for full CRUD operations.
 
-## Development server
+---
 
-To start a local development server, run:
+## Features Implemented
+
+- **Employee Listing & Display:** Fetches and renders employee records (`name`, `email`, `department`, `designation`, `status`) in a clean, responsive table.
+- **Add & Edit Employees (Reusable Form):** Single `EmployeeFormComponent` handling both `/employees/add` and `/employees/edit/:id` routes with template-driven form validation (required fields, minimum name length, valid email format).
+- **Delete Employees:** Removes records from the backend with a confirmation prompt and immediate UI update.
+- **Real-Time Search & Filtering:** Presentational `SearchFilterComponent` using two-way data binding (`[(ngModel)]`) to filter employees by name, department, and status via Angular **Signals** and `computed()`.
+- **Custom Attribute Directive:** `HighlightRowDirective` (`[appHighlightRow]`) highlights table rows on hover.
+- **Pipes & Styling:** Uses `titlecase` pipe for employee names and dynamic status badges (`[ngClass]`) for `Active` / `Inactive` states.
+- **Routing & Navigation:** Sticky responsive navbar with active route indicators across `/employees`, `/employees/add`, and `/employees/edit/:id`.
+- **Service Layer & Error Handling:** `EmployeeService` centralizes all `HttpClient` CRUD requests, synchronizes state with an RxJS `BehaviorSubject`, and handles API/network errors with `catchError` and a retry banner in the UI.
+- **Zoneless Compatibility:** Configured without `Zone.js`, using Signals for reactive state and `ChangeDetectorRef.markForCheck()` when populating the edit form asynchronously.
+
+---
+
+## Project Structure
+
+```text
+employee-dashboard/
+├── db.json                                         # Mock database for JSON Server
+├── src/
+│   ├── main.ts                                     # Application bootstrap
+│   ├── styles.css                                  # Global styles
+│   └── app/
+│       ├── app.config.ts                           # Router & HttpClient providers
+│       ├── app.routes.ts                           # Application route definitions
+│       ├── app.ts / app.html / app.css             # Root shell & navigation bar
+│       ├── models/
+│       │   └── employee.model.ts                   # Employee TypeScript interface
+│       ├── services/
+│       │   └── employee.service.ts                 # HttpClient CRUD & RxJS service
+│       ├── directives/
+│       │   └── highlight-row.directive.ts          # Custom row-hover directive
+│       └── components/
+│           ├── employee-list/                      # Smart container (list, delete, filter)
+│           ├── search-filter/                      # Presentational search/filter bar
+│           └── employee-form/                      # Reusable Add/Edit form
+```
+
+---
+
+## Assumptions Made
+
+- **Frontend-Only Scope with Mock Backend:** Data persistence is handled locally by `json-server` reading/writing `db.json` on `http://localhost:3000/employees`. No authentication, authorization, or production database is included.
+- **String IDs:** Employee IDs are treated as strings (`id?: string`) to match `json-server` v1's auto-generated string IDs (e.g., `"A9KegqzKswo"`) and initial seed records (`"1"`, `"2"`, etc.).
+- **`$schema` Property:** `json-server` v1 automatically inserts `"$schema": "./node_modules/json-server/schema.json"` into `db.json` for editor validation; this is harmless and expected.
+- **Fixed Enumerations:** Departments are predefined as `Engineering`, `HR`, `Marketing`, `Finance`, and `Sales`. Status values are limited to `Active` and `Inactive`.
+- **Zoneless Angular Environment:** The project uses a modern Angular CLI setup without `Zone.js` installed, relying on Signals and explicit `ChangeDetectorRef` notifications for async form updates.
+- **Component Naming:** Uses Angular's modern root file convention (`app.ts`, `app.html`, `app.css`) where referenced by `main.ts`.
+
+---
+
+## Setup Instructions
+
+### Prerequisites
+- **Node.js** (v18+ recommended) and **npm**
+- **Angular CLI** (install globally if needed):
+  ```bash
+  npm install -g @angular/cli
+  ```
+
+### 1. Install Dependencies
+Navigate to the project directory and install all required packages:
+
+```bash
+cd employee-dashboard
+npm install
+```
+
+*(If `json-server` is not yet listed in `devDependencies`, install it with `npm install -D json-server`.)*
+
+### 2. Start the Mock Backend (JSON Server)
+Open a terminal in the project root and run:
+
+```bash
+npx json-server --watch db.json --port 3000
+```
+
+Verify it is running by visiting:
+- `http://localhost:3000/employees`
+
+### 3. Start the Angular Development Server
+Open a **second terminal** in the project root and run:
 
 ```bash
 ng serve
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+### 4. Open the Application
+Visit `http://localhost:4200` in your browser. It will automatically redirect to `/employees`.
 
-## Code scaffolding
+---
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+## Quick Verification Checklist
 
-```bash
-ng generate component component-name
-```
-
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
-
-```bash
-ng generate --help
-```
-
-## Building
-
-To build the project run:
-
-```bash
-ng build
-```
-
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+- [ ] Employee list loads from `http://localhost:3000/employees` and rows highlight on hover.
+- [ ] Search by name, filter by department/status, and **Reset** work in real time.
+- [ ] **+ Add Employee** validates required fields/email and persists new records to `db.json`.
+- [ ] **Edit** immediately populates existing employee details and updates the record.
+- [ ] **Delete** prompts for confirmation and removes the record from `db.json`.
+- [ ] Stopping `json-server` and refreshing displays a connection error banner with a **Retry** button.
