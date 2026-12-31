@@ -13,7 +13,10 @@
 }
 
 @if (isLoading()) {
-    <p class="status-text">Loading employees...</p>
+    <div class="loading_container">
+        <div class="spinner"></div>
+        <p class="status-text">Loading employees...</p>
+    </div>
 } @else if (filteredEmployees().length === 0) {
     <p class="status-text">No employees found matching your criteria.</p>
 } @else {

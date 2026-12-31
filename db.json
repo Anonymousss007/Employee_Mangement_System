@@ -66,7 +66,7 @@
     },
     {
       "name": "Finn Mikaelson",
-      "email": "finn.mikaelson@gmail.com",
+      "email": "finn.mikaelson@mysticfalls.com",
       "department": "Finance",
       "designation": "Equity Research Analyst",
       "status": "Active",
@@ -74,7 +74,7 @@
     },
     {
       "name": "Bonnie Bennett",
-      "email": "bonnie.bennett@gmail.com",
+      "email": "bonnie.bennett@mysticfalls.com",
       "department": "Sales",
       "designation": "Territory Sales Manager",
       "status": "Active",
@@ -82,11 +82,19 @@
     },
     {
       "name": "Elena Gilbert",
-      "email": "elena.gilbert@gmail.com",
+      "email": "elena.gilbert@mysticfalls.com",
       "department": "HR",
       "designation": "HR Manager",
       "status": "Active",
       "id": "uSKUODMrkGw"
+    },
+    {
+      "name": "Kol Mikaelson",
+      "email": "kol.mikaelson@mysticfalls.com",
+      "department": "Engineering",
+      "designation": "SDE - 2",
+      "status": "Active",
+      "id": "QPLy0GwJbm8"
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"
