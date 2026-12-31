@@ -22,17 +22,28 @@ export class EmployeeListComponent implements OnInit {
     selectedStatus = signal('');
     isLoading = signal(false);
     errorMessage = signal('');
+    sortColumn = signal<keyof Employee>('name');
+    sortDirection = signal<'asc' | 'desc'>('asc');
 
     filteredEmployees = computed(() => {
         const query = this.searchText().toLowerCase().trim();
         const dept = this.selectedDepartment();
         const status = this.selectedStatus();
+        const col = this.sortColumn();
+        const dir = this.sortDirection();
 
-        return this.employees().filter(emp => {
+        const filtered = this.employees().filter(emp => {
             const matchesName = emp.name.toLowerCase().includes(query);
             const matchesDept = !dept || emp.department === dept;
             const matchesStatus = !status || emp.status === status;
             return matchesName && matchesDept && matchesStatus;
+        });
+
+        if (!col) return filtered;
+
+        return filtered.sort((a, b) => {
+            const comparison = String(a[col] ?? '').localeCompare(String(b[col] ?? ''));
+            return dir === 'asc' ? comparison : -comparison;
         });
     });
 
@@ -75,5 +86,15 @@ export class EmployeeListComponent implements OnInit {
                 this.errorMessage.set(err.message);
             }
         });
+    }
+
+    toggleSort(column: keyof Employee) {
+        if (this.sortColumn() === column) {
+            this.sortDirection.set(this.sortDirection() === 'asc' ? 'desc' : 'asc');
+        }
+        else {
+            this.sortColumn.set(column);
+            this.sortDirection.set('asc');
+        }
     }
 }

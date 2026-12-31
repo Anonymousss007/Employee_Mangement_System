@@ -78,6 +78,11 @@ th {
     color: #334155;
 }
 
+#name-header, #department-header {
+    cursor: pointer;
+    user-select: none;
+}
+
 .badge {
     padding: 0.2rem 0.6rem;
     border-radius: 999px;
