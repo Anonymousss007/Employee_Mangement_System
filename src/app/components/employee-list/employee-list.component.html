@@ -33,7 +33,7 @@
                 </tr>
             </thead>
             <tbody>
-                @for (emp of filteredEmployees(); track emp.id) {
+                @for (emp of paginatedEmployees(); track emp.id) {
                     <tr appHighlightRow>
                         <td>{{ emp.name | titlecase }}</td>
                         <td>{{ emp.email }}</td>
@@ -57,5 +57,17 @@
                 }
             </tbody>
         </table>
+    </div>
+    
+    <div class="pagination">
+        <button type="button" class="btn-page" [disabled]="currPage() === 1" (click)="goToPage(currPage() - 1)">
+            Previous
+        </button>
+
+        <span class="page-info">Page {{ currPage() }} of {{ totalPages() }}</span>
+
+        <button type="button" class="btn-page" [disabled]="currPage() === totalPages()" (click)="goToPage(currPage() + 1)">
+            Next
+        </button>
     </div>
 }

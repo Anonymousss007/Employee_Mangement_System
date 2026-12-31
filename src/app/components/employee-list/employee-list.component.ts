@@ -22,8 +22,10 @@ export class EmployeeListComponent implements OnInit {
     selectedStatus = signal('');
     isLoading = signal(false);
     errorMessage = signal('');
-    sortColumn = signal<keyof Employee>('name');
+    sortColumn = signal<keyof Employee | ''>('');
     sortDirection = signal<'asc' | 'desc'>('asc');
+    currPage = signal(1);
+    pageSize = signal(5);
 
     filteredEmployees = computed(() => {
         const query = this.searchText().toLowerCase().trim();
@@ -45,6 +47,15 @@ export class EmployeeListComponent implements OnInit {
             const comparison = String(a[col] ?? '').localeCompare(String(b[col] ?? ''));
             return dir === 'asc' ? comparison : -comparison;
         });
+    });
+
+    totalPages = computed(() =>
+        Math.max(1, Math.ceil(this.filteredEmployees().length / this.pageSize()))
+    );
+
+    paginatedEmployees = computed(() => {
+        const start = (this.currPage() - 1) * this.pageSize();
+        return this.filteredEmployees().slice(start, start + this.pageSize());
     });
 
     ngOnInit() {
@@ -81,6 +92,9 @@ export class EmployeeListComponent implements OnInit {
         this.employeeService.delete(emp.id).subscribe({
             next: () => {
                 this.employees.update(list => list.filter(item => item.id !== emp.id));
+                if (this.currPage() > this.totalPages()) {
+                    this.currPage.set(this.totalPages());
+                }
             },
             error: (err: Error) => {
                 this.errorMessage.set(err.message);
@@ -90,11 +104,21 @@ export class EmployeeListComponent implements OnInit {
 
     toggleSort(column: keyof Employee) {
         if (this.sortColumn() === column) {
-            this.sortDirection.set(this.sortDirection() === 'asc' ? 'desc' : 'asc');
-        }
-        else {
+            if (this.sortDirection() === 'asc') {
+                this.sortDirection.set('desc');
+            } else {
+                this.sortColumn.set('');
+                this.sortDirection.set('asc');
+            }
+        } else {
             this.sortColumn.set(column);
             this.sortDirection.set('asc');
+        }
+    }
+
+    goToPage(page: number) {
+        if (page >= 1 && page <= this.totalPages()) {
+            this.currPage.set(page);
         }
     }
 }
